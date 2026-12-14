@@ -9,7 +9,7 @@ This action deploys a Kubernetes manifest to a cluster. It automates the process
 
 ### Usage:
 ```yaml
-uses: Azure/k8s-deploy@v1
+uses: Azure/k8s-deploy@bf1ec05e1d736ac4ac70bae889d3ec48c79e2213 # v7.0.1
 with:
   namespace: 'default'
   manifests: 'k8s/deployment.yaml'
@@ -23,7 +23,7 @@ with:
 ```yaml
 steps:
   - name: Deploy to Kubernetes
-    uses: Azure/k8s-deploy@v1
+    uses: Azure/k8s-deploy@bf1ec05e1d736ac4ac70bae889d3ec48c79e2213 # v7.0.1
     with:
       namespace: 'production'
       manifests: 'k8s/*.yaml'

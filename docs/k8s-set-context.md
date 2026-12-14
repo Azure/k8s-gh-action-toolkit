@@ -9,7 +9,7 @@ This action sets the **Kubernetes context** for `kubectl`, allowing you to speci
 
 ### Usage:
 ```yaml
-uses: Azure/k8s-set-context@v1
+uses: Azure/k8s-set-context@5f008dfddbbc9df61ba40a7aaa912c6033ba62fc # v5.0.2
 with:
   kubeconfig: '${{ secrets.KUBECONFIG }}'
 ```
@@ -21,7 +21,7 @@ with:
 ```yaml
 steps:
   - name: Set Kubernetes context
-    uses: Azure/k8s-set-context@v1
+    uses: Azure/k8s-set-context@5f008dfddbbc9df61ba40a7aaa912c6033ba62fc # v5.0.2
     with:
       kubeconfig: '${{ secrets.KUBECONFIG }}'
 ```

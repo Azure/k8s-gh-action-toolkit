@@ -1,29 +1,31 @@
 ---
 title: "Azure/k8s-lint"
-description: "Lint Kubernetes YAML files using kube-linter in GitHub Actions."
+description: "Validate Kubernetes YAML files using kubeconform in GitHub Actions."
 slug: "/docs/k8s-lint"
 ---
 
 ### Description:
-This action lints your Kubernetes YAML files using **kube-linter**, a static analysis tool for Kubernetes YAML files. It helps identify issues such as deprecated API versions, missing values, or misconfigured resources.
+This action validates Kubernetes YAML files using **kubeconform**. It checks that manifests conform to Kubernetes resource schemas before deployment.
 
 ### Usage:
 ```yaml
-uses: Azure/k8s-lint@v1
+uses: Azure/k8s-lint@6a0796029c4d61b43d9e229a6e39c9897a9fb558 # v4.1.0
 with:
-  files: '**/*.yaml'
+  manifests: 'k8s/deployment.yaml'
 ```
 
 ### Inputs:
-- `files` (required): The path(s) to the Kubernetes manifest files to lint (e.g., `**/*.yaml`).
+- `manifests` (required): The path(s) to the Kubernetes manifest files to validate.
 
 ### Example:
 ```yaml
 steps:
   - name: Lint Kubernetes files
-    uses: Azure/k8s-lint@v1
+    uses: Azure/k8s-lint@6a0796029c4d61b43d9e229a6e39c9897a9fb558 # v4.1.0
     with:
-      files: '**/*.yaml'
+      manifests: |
+        k8s/deployment.yaml
+        k8s/service.yaml
 ```
 
 :::info GitHub Repository
