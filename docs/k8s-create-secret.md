@@ -9,27 +9,36 @@ This action creates Kubernetes secrets in your cluster using `kubectl`. You can 
 
 ### Usage:
 ```yaml
-uses: Azure/k8s-create-secret@1d0b19a806c9fd5ea508de4540d8b3617f9bfa00 # v1
+uses: Azure/k8s-create-secret@39b454ea37d7846d278306e9de84e870e88a5aff # v6.0.2
 with:
   secret-name: 'my-secret'
   namespace: 'default'
-  secrets: '${{ secrets.K8S_SECRET_JSON }}'
+  secret-type: 'generic'
+  string-data: >-
+    {"mykey": ${{ toJSON(secrets.MY_SECRET_VALUE) }}}
 ```
 
 ### Inputs:
 - `secret-name` (required): The name of the secret to create.
 - `namespace` (optional): The Kubernetes namespace to store the secret (default is `default`).
-- `secrets` (required): A JSON string containing the secret data. Store it in a GitHub Actions secret; never commit real secret values to workflow files.
+- `secret-type` (optional): The Kubernetes secret type. Use `generic` for an Opaque secret.
+- `string-data` (optional): A JSON object containing plaintext secret values. Store each value in GitHub Actions secrets; never commit real secret values to workflow files.
+
+:::warning Existing secrets
+This action replaces a secret with the same name. Ensure all inputs are valid before using it against a production namespace.
+:::
 
 ### Example:
 ```yaml
 steps:
   - name: Create Kubernetes secret
-    uses: Azure/k8s-create-secret@1d0b19a806c9fd5ea508de4540d8b3617f9bfa00 # v1
+    uses: Azure/k8s-create-secret@39b454ea37d7846d278306e9de84e870e88a5aff # v6.0.2
     with:
       secret-name: 'db-credentials'
       namespace: 'production'
-      secrets: '${{ secrets.DB_CREDENTIALS_JSON }}'
+      secret-type: 'generic'
+      string-data: >-
+        {"username": ${{ toJSON(secrets.DB_USERNAME) }}, "password": ${{ toJSON(secrets.DB_PASSWORD) }}}
 ```
 
 :::info GitHub Repository

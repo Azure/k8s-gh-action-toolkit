@@ -9,21 +9,21 @@ This action sets up **kubectl**, the command-line tool for interacting with Kube
 
 ### Usage:
 ```yaml
-uses: Azure/setup-kubectl@a625ca209b0faaa8871dac8fb5f50ee4b4d22622 # v1
+uses: Azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
 with:
-  kubectl-version: 'v1.21.0'
+  version: 'v1.37.4'
 ```
 
 ### Inputs:
-- `kubectl-version` (optional): The version of `kubectl` to install (default is the latest stable version).
+- `version` (optional): The version of `kubectl` to install (default is the latest stable version).
 
 ### Example:
 ```yaml
 steps:
   - name: Set up kubectl
-    uses: Azure/setup-kubectl@a625ca209b0faaa8871dac8fb5f50ee4b4d22622 # v1
+    uses: Azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
     with:
-      kubectl-version: 'v1.21.0'
+      version: 'v1.37.4'
 ```
 
 :::info GitHub Repository
