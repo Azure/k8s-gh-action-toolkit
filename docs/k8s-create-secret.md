@@ -9,27 +9,27 @@ This action creates Kubernetes secrets in your cluster using `kubectl`. You can 
 
 ### Usage:
 ```yaml
-uses: Azure/k8s-create-secret@v1
+uses: Azure/k8s-create-secret@1d0b19a806c9fd5ea508de4540d8b3617f9bfa00 # v1
 with:
   secret-name: 'my-secret'
   namespace: 'default'
-  secrets: '{"mykey": "myvalue"}'
+  secrets: '${{ secrets.K8S_SECRET_JSON }}'
 ```
 
 ### Inputs:
 - `secret-name` (required): The name of the secret to create.
 - `namespace` (optional): The Kubernetes namespace to store the secret (default is `default`).
-- `secrets` (required): A JSON string containing the secret data.
+- `secrets` (required): A JSON string containing the secret data. Store it in a GitHub Actions secret; never commit real secret values to workflow files.
 
 ### Example:
 ```yaml
 steps:
   - name: Create Kubernetes secret
-    uses: Azure/k8s-create-secret@v1
+    uses: Azure/k8s-create-secret@1d0b19a806c9fd5ea508de4540d8b3617f9bfa00 # v1
     with:
       secret-name: 'db-credentials'
       namespace: 'production'
-      secrets: '{"username": "xxx", "password": "xxx"}'
+      secrets: '${{ secrets.DB_CREDENTIALS_JSON }}'
 ```
 
 :::info GitHub Repository

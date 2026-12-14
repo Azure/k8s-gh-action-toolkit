@@ -9,7 +9,7 @@ This action sets up **kubectl**, the command-line tool for interacting with Kube
 
 ### Usage:
 ```yaml
-uses: Azure/setup-kubectl@v1
+uses: Azure/setup-kubectl@a625ca209b0faaa8871dac8fb5f50ee4b4d22622 # v1
 with:
   kubectl-version: 'v1.21.0'
 ```
@@ -21,7 +21,7 @@ with:
 ```yaml
 steps:
   - name: Set up kubectl
-    uses: Azure/setup-kubectl@v1
+    uses: Azure/setup-kubectl@a625ca209b0faaa8871dac8fb5f50ee4b4d22622 # v1
     with:
       kubectl-version: 'v1.21.0'
 ```

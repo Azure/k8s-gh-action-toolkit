@@ -9,7 +9,7 @@ This action sets up **Helm**, a package manager for Kubernetes, on the runner. I
 
 ### Usage:
 ```yaml
-uses: Azure/setup-helm@v1
+uses: Azure/setup-helm@18bc76811624f360dbd7f18c2d4ecb32c7b87bab # v1
 with:
   helm-version: 'v3.7.0'
 ```
@@ -21,7 +21,7 @@ with:
 ```yaml
 steps:
   - name: Set up Helm
-    uses: Azure/setup-helm@v1
+    uses: Azure/setup-helm@18bc76811624f360dbd7f18c2d4ecb32c7b87bab # v1
     with:
       helm-version: 'v3.7.0'
 ```

@@ -9,7 +9,7 @@ This action lints your Kubernetes YAML files using **kube-linter**, a static ana
 
 ### Usage:
 ```yaml
-uses: Azure/k8s-lint@v1
+uses: Azure/k8s-lint@a3c017a25ecec78080d34b28dccb2471d9c9de12 # v1
 with:
   files: '**/*.yaml'
 ```
@@ -21,7 +21,7 @@ with:
 ```yaml
 steps:
   - name: Lint Kubernetes files
-    uses: Azure/k8s-lint@v1
+    uses: Azure/k8s-lint@a3c017a25ecec78080d34b28dccb2471d9c9de12 # v1
     with:
       files: '**/*.yaml'
 ```
